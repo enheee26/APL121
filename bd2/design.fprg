@@ -1,0 +1,318 @@
+
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.18">
+    <attributes>
+        <attribute name="name" value="Coffee Shop POS"/>
+        <attribute name="authors" value="Student"/>
+        <attribute name="about" value="Coffee Shop POS System"/>
+        <attribute name="saved" value="true"/>
+        <attribute name="created" value="2026-12-07"/>
+        <attribute name="edited" value="2026-12-07"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+
+            <declare name="n" type="Integer" array="False" size=""/>
+            <declare name="z" type="Integer" array="False" size=""/>
+            <declare name="songolt" type="Integer" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="j" type="Integer" array="False" size=""/>
+            <declare name="id" type="Integer" array="False" size=""/>
+            <declare name="qty" type="Integer" array="False" size=""/>
+            <declare name="again" type="Integer" array="False" size=""/>
+            <declare name="total" type="Integer" array="False" size=""/>
+            <declare name="tempUne" type="Integer" array="False" size=""/>
+            <declare name="tempStock" type="Integer" array="False" size=""/>
+            <declare name="tempName" type="String" array="False" size=""/>
+            <declare name="haihNer" type="String" array="False" size=""/>
+            <declare name="found" type="Boolean" array="False" size=""/>
+
+            <declare name="ner" type="String" array="True" size="100"/>
+            <declare name="une" type="Integer" array="True" size="100"/>
+            <declare name="uldegdel" type="Integer" array="True" size="100"/>
+
+            <declare name="saleName" type="String" array="True" size="100"/>
+            <declare name="saleUne" type="Integer" array="True" size="100"/>
+            <declare name="saleToo" type="Integer" array="True" size="100"/>
+
+            <assign variable="n" expression="0"/>
+            <assign variable="z" expression="0"/>
+            <assign variable="songolt" expression="-1"/>
+
+            <while expression="songolt != 0">
+
+                <output expression="&quot;========== COFFEE SHOP POS ==========&quot;" newline="True"/>
+                <output expression="&quot;1. Buteegdehuun nemeh&quot;" newline="True"/>
+                <output expression="&quot;2. Buteegdehuunii jagsaalt&quot;" newline="True"/>
+                <output expression="&quot;3. Buteegdehuun zasah&quot;" newline="True"/>
+                <output expression="&quot;4. Nereer haih&quot;" newline="True"/>
+                <output expression="&quot;5. Uneer erembleh&quot;" newline="True"/>
+                <output expression="&quot;6. Zahialga avah&quot;" newline="True"/>
+                <output expression="&quot;7. Borluulaltiin tailan&quot;" newline="True"/>
+                <output expression="&quot;0. Garah&quot;" newline="True"/>
+                <output expression="&quot;=====================================&quot;" newline="True"/>
+
+                <output expression="&quot;Songoltoo oruulna uu:&quot;" newline="False"/>
+                <input variable="songolt"/>
+
+                <if expression="songolt == 1">
+                    <then>
+                        <if expression="n &lt; 100">
+                            <then>
+                                <output expression="&quot;Buteegdehuunii ner:&quot;" newline="False"/>
+                                <input variable="ner[n]"/>
+
+                                <output expression="&quot;Une:&quot;" newline="False"/>
+                                <input variable="une[n]"/>
+
+                                <output expression="&quot;Uldegdel too:&quot;" newline="False"/>
+                                <input variable="uldegdel[n]"/>
+
+                                <assign variable="n" expression="n + 1"/>
+
+                                <output expression="&quot;Buteegdehuun amjilttai nemegdlee!&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Jagsaalt duursen!&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else>
+                        <if expression="songolt == 2">
+                            <then>
+                                <if expression="n == 0">
+                                    <then>
+                                        <output expression="&quot;Buteegdehuun baihgui baina.&quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <assign variable="i" expression="0"/>
+
+                                        <while expression="i &lt; n">
+                                            <output expression="&quot;ID:&quot;" newline="False"/>
+                                            <output expression="i + 1" newline="False"/>
+                                            <output expression="&quot; Ner:&quot;" newline="False"/>
+                                            <output expression="ner[i]" newline="False"/>
+                                            <output expression="&quot; Une:&quot;" newline="False"/>
+                                            <output expression="une[i]" newline="False"/>
+                                            <output expression="&quot; Uldegdel:&quot;" newline="False"/>
+                                            <output expression="uldegdel[i]" newline="True"/>
+
+                                            <assign variable="i" expression="i + 1"/>
+                                        </while>
+                                    </else>
+                                </if>
+                            </then>
+                            <else>
+                                <if expression="songolt == 3">
+                                    <then>
+                                        <output expression="&quot;Zasah buteegdehuunii ID:&quot;" newline="False"/>
+                                        <input variable="id"/>
+
+                                        <if expression="id &gt;= 1 and id &lt;= n">
+                                            <then>
+                                                <output expression="&quot;Shine ner:&quot;" newline="False"/>
+                                                <input variable="ner[id - 1]"/>
+
+                                                <output expression="&quot;Shine une:&quot;" newline="False"/>
+                                                <input variable="une[id - 1]"/>
+
+                                                <output expression="&quot;Shine uldegdel:&quot;" newline="False"/>
+                                                <input variable="uldegdel[id - 1]"/>
+
+                                                <output expression="&quot;Medeelel amjilttai shinechlegdlee!&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <output expression="&quot;Buruu ID baina!&quot;" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="songolt == 4">
+                                            <then>
+                                                <assign variable="found" expression="false"/>
+                                                <assign variable="i" expression="0"/>
+
+                                                <output expression="&quot;Haih buteegdehuunii ner:&quot;" newline="False"/>
+                                                <input variable="haihNer"/>
+
+                                                <while expression="i &lt; n">
+                                                    <if expression="ner[i] == haihNer">
+                                                        <then>
+                                                            <assign variable="found" expression="true"/>
+
+                                                            <output expression="&quot;Buteegdehuun oldloo!&quot;" newline="True"/>
+                                                            <output expression="&quot;Ner:&quot;" newline="False"/>
+                                                            <output expression="ner[i]" newline="True"/>
+                                                            <output expression="&quot;Une:&quot;" newline="False"/>
+                                                            <output expression="une[i]" newline="True"/>
+                                                            <output expression="&quot;Uldegdel:&quot;" newline="False"/>
+                                                            <output expression="uldegdel[i]" newline="True"/>
+                                                        </then>
+                                                        <else/>
+                                                    </if>
+
+                                                    <assign variable="i" expression="i + 1"/>
+                                                </while>
+
+                                                <if expression="found == false">
+                                                    <then>
+                                                        <output expression="&quot;Iim buteegdehuun oldsongui.&quot;" newline="True"/>
+                                                    </then>
+                                                    <else/>
+                                                </if>
+                                            </then>
+                                            <else>
+                                                <if expression="songolt == 5">
+                                                    <then>
+                                                        <assign variable="i" expression="0"/>
+
+                                                        <while expression="i &lt; n - 1">
+                                                            <assign variable="j" expression="0"/>
+
+                                                            <while expression="j &lt; n - i - 1">
+
+                                                                <if expression="une[j] &gt; une[j + 1]">
+                                                                    <then>
+                                                                        <assign variable="tempUne" expression="une[j]"/>
+                                                                        <assign variable="une[j]" expression="une[j + 1]"/>
+                                                                        <assign variable="une[j + 1]" expression="tempUne"/>
+
+                                                                        <assign variable="tempName" expression="ner[j]"/>
+                                                                        <assign variable="ner[j]" expression="ner[j + 1]"/>
+                                                                        <assign variable="ner[j + 1]" expression="tempName"/>
+
+                                                                        <assign variable="tempStock" expression="uldegdel[j]"/>
+                                                                        <assign variable="uldegdel[j]" expression="uldegdel[j + 1]"/>
+                                                                        <assign variable="uldegdel[j + 1]" expression="tempStock"/>
+                                                                    </then>
+                                                                    <else/>
+                                                                </if>
+
+                                                                <assign variable="j" expression="j + 1"/>
+                                                            </while>
+
+                                                            <assign variable="i" expression="i + 1"/>
+                                                        </while>
+
+                                                        <output expression="&quot;Uneer usuh daraallaar eremblegdlee!&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <if expression="songolt == 6">
+                                                            <then>
+                                                                <if expression="n == 0">
+                                                                    <then>
+                                                                        <output expression="&quot;Buteegdehuun baihgui baina!&quot;" newline="True"/>
+                                                                    </then>
+                                                                    <else>
+                                                                        <assign variable="again" expression="1"/>
+
+                                                                        <while expression="again == 1">
+
+                                                                            <assign variable="i" expression="0"/>
+
+                                                                            <while expression="i &lt; n">
+                                                                                <output expression="&quot;ID:&quot;" newline="False"/>
+                                                                                <output expression="i + 1" newline="False"/>
+                                                                                <output expression="&quot; Ner:&quot;" newline="False"/>
+                                                                                <output expression="ner[i]" newline="False"/>
+                                                                                <output expression="&quot; Une:&quot;" newline="False"/>
+                                                                                <output expression="une[i]" newline="False"/>
+                                                                                <output expression="&quot; Uldegdel:&quot;" newline="False"/>
+                                                                                <output expression="uldegdel[i]" newline="True"/>
+                                                                                <assign variable="i" expression="i + 1"/>
+                                                                            </while>
+
+                                                                            <output expression="&quot;Buteegdehuunii ID:&quot;" newline="False"/>
+                                                                            <input variable="id"/>
+
+                                                                            <if expression="id &gt;= 1 and id &lt;= n">
+                                                                                <then>
+                                                                                    <output expression="&quot;Heden shirheg avah ve:&quot;" newline="False"/>
+                                                                                    <input variable="qty"/>
+
+                                                                                    <if expression="qty &gt; 0 and qty &lt;= uldegdel[id - 1] and z &lt; 100">
+                                                                                        <then>
+                                                                                            <assign variable="saleName[z]" expression="ner[id - 1]"/>
+                                                                                            <assign variable="saleUne[z]" expression="une[id - 1]"/>
+                                                                                            <assign variable="saleToo[z]" expression="qty"/>
+
+                                                                                            <assign variable="z" expression="z + 1"/>
+                                                                                            <assign variable="uldegdel[id - 1]" expression="uldegdel[id - 1] - qty"/>
+
+                                                                                            <output expression="&quot;Zahialga amjilttai!&quot;" newline="True"/>
+                                                                                        </then>
+                                                                                        <else>
+                                                                                            <output expression="&quot;Too buruu esvel uldegdel hureltsehgui!&quot;" newline="True"/>
+                                                                                        </else>
+                                                                                    </if>
+                                                                                </then>
+                                                                                <else>
+                                                                                    <output expression="&quot;Buruu ID baina!&quot;" newline="True"/>
+                                                                                </else>
+                                                                            </if>
+
+                                                                            <output expression="&quot;Dahin zahialga hiih bol 1, bolih bol 0:&quot;" newline="False"/>
+                                                                            <input variable="again"/>
+
+                                                                        </while>
+                                                                    </else>
+                                                                </if>
+                                                            </then>
+                                                            <else>
+                                                                <if expression="songolt == 7">
+                                                                    <then>
+                                                                        <assign variable="i" expression="0"/>
+                                                                        <assign variable="total" expression="0"/>
+
+                                                                        <output expression="&quot;===== BORLUULALTIIN TAILAN =====&quot;" newline="True"/>
+
+                                                                        <while expression="i &lt; z">
+                                                                            <output expression="&quot;Buteegdehuun:&quot;" newline="False"/>
+                                                                            <output expression="saleName[i]" newline="True"/>
+
+                                                                            <output expression="&quot;Une:&quot;" newline="False"/>
+                                                                            <output expression="saleUne[i]" newline="True"/>
+
+                                                                            <output expression="&quot;Too:&quot;" newline="False"/>
+                                                                            <output expression="saleToo[i]" newline="True"/>
+
+                                                                            <assign variable="total" expression="total + saleUne[i] * saleToo[i]"/>
+                                                                            <assign variable="i" expression="i + 1"/>
+                                                                        </while>
+
+                                                                        <output expression="&quot;Niit borluulalt:&quot;" newline="False"/>
+                                                                        <output expression="total" newline="True"/>
+
+                                                                        <output expression="&quot;Zahialgiin mur:&quot;" newline="False"/>
+                                                                        <output expression="z" newline="True"/>
+                                                                    </then>
+                                                                    <else>
+                                                                        <if expression="songolt != 0">
+                                                                            <then>
+                                                                                <output expression="&quot;Buruu songolt! Dahiad oroldono uu.&quot;" newline="True"/>
+                                                                            </then>
+                                                                            <else/>
+                                                                        </if>
+                                                                    </else>
+                                                                </if>
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+
+            </while>
+
+            <output expression="&quot;Program duuslaa. Bayarlalaa!&quot;" newline="True"/>
+
+        </body>
+    </function>
+</flowgorithm>
