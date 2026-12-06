@@ -1,0 +1,5 @@
+Americano|6000|20
+Latte|8500|15
+Espresso|5500|25
+Cappuccino|8000|12
+Croissant|7500|10
